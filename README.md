@@ -95,23 +95,6 @@ When using a different host:
 - Set `/404.html` and `/en/404.html` as error pages with the HTTP 404 status.
 - Cache files in `/media/` for a long time, as their names depend on their content. For HTML, CSS and scripts, enable revalidation and compression.
 
-## Project structure
-
-| Path | Contents |
-| --- | --- |
-| [`content/`](content/) | Articles and their media |
-| [`src/content.rs`](src/content.rs) | Reading posts and validating metadata |
-| [`src/markdown.rs`](src/markdown.rs) | Rendering text, code and formulas |
-| [`src/markdown/gallery.rs`](src/markdown/gallery.rs) | Grouping images into galleries |
-| [`src/media.rs`](src/media.rs) | Processing images and reusing up-to-date variants |
-| [`src/site.rs`](src/site.rs) | Linking translations and generating pages, metadata and XML |
-| [`src/bin/serve.rs`](src/bin/serve.rs) | Local preview server, not part of the published site |
-| [`templates/`](templates/) | MiniJinja views and [interface labels](templates/labels.toml) |
-| [`static/`](static/) | Stylesheets, scripts for the theme, favicons and gallery, logo variants, fonts and licenses |
-| [`tests/`](tests/) | Tests of the whole generator on temporary posts |
-
-`dist/` and `target/` are generated and not tracked by Git.
-
 ## Documentation
 
 - [Comparison of free templates](docs/szablony.md) (in Polish)
