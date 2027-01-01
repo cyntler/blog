@@ -260,8 +260,12 @@ main, .site-footer {
 
 main {
   margin-bottom: auto;
-  outline: none;
   overflow-wrap: anywhere;
+}
+
+main:focus,
+main:focus-visible {
+  outline: none;
 }
 
 .story { display: block; }
