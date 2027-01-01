@@ -1,23 +1,23 @@
-# Instrukcje dla agentów
+# Instructions for AI agents
 
-## Commity (Conventional Commits)
+## Commits (Conventional Commits)
 
-- W tym repozytorium **zawsze** używaj formatu [Conventional Commits](https://www.conventionalcommits.org/): `<typ>[opcjonalny zakres]: <krótki opis>`, np.:
+- **Always** use the [Conventional Commits](https://www.conventionalcommits.org/) format in this repository: `<type>[optional scope]: <short description>`, e.g.:
   - `feat(content): add article about local AI models`
   - `fix(media): preserve EXIF orientation for cover images`
   - `ci: cache Cargo artifacts in deploy workflow`
   - `docs: update README deployment section`
   - `chore: initial commit`
-- Typowe prefiksy: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`.
-- Opis w pierwszej linii pisz z małej litery, w trybie rozkazującym, bez kropki na końcu.
+- Common prefixes: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`.
+- Write the description in the first line in lowercase and the imperative mood, without a trailing period.
 
-## Weryfikacja przed commitem
+## Checks before committing
 
-- Przed commitem uruchom `mise run test` (`cargo fmt --check`, `cargo clippy`, `cargo test`), `mise run build` oraz `git diff --check`.
-- Nie commituj katalogów `dist/` ani `target/` (są w `.gitignore`).
+- Before committing, run `mise run test` (`cargo fmt --check`, `cargo clippy`, `cargo test`), `mise run build` and `git diff --check`.
+- Do not commit the `dist/` or `target/` directories (they are in `.gitignore`).
 
-## Treści i publikacja
+## Content and publishing
 
-- Nowe wpisy trafiają do `content/<slug>/index.pl.md` (i opcjonalnie `index.en.md`). Niedokończone artykuły oznaczaj `draft = true`.
-- Push na `main` uruchamia `.github/workflows/deploy.yml`, który buduje stronę i publikuje `./dist` na GitHub Pages (`https://blog.cyntler.com`).
-- Teksty i media w `content/` są objęte zastrzeżeniem praw autorskich (`All Rights Reserved` w `LICENSE`).
+- New posts go to `content/<slug>/index.pl.md` (and optionally `index.en.md`). Mark unfinished articles with `draft = true`.
+- A push to `main` runs `.github/workflows/deploy.yml`, which builds the site and publishes `./dist` to GitHub Pages (`https://blog.cyntler.com`).
+- Texts and media in `content/` are protected by copyright (`All Rights Reserved` in `LICENSE`).

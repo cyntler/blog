@@ -1,98 +1,122 @@
-# Blog Damiana Cyntlera
+# blog
 
-Statyczny blog po polsku i angielsku. Generator w Ruście buduje HTML z Markdown, przygotowuje zdjęcia i tworzy kanały RSS. Gotową stronę można umieścić na zwykłym hostingu plików statycznych.
+Static blog in Polish and English. A generator written in Rust builds HTML from Markdown, prepares images and creates RSS feeds. The result can be served from any static file hosting.
 
-## Uruchomienie
+**Live site:** https://blog.cyntler.com
 
-[W pliku `mise.toml`](mise.toml) znajdziesz wersję Rusta i wszystkie zadania projektu. Do budowania potrzebny jest kompilator C dla biblioteki WebP.
+## Requirements
 
-Zainstaluj [mise](https://mise.jdx.dev/), a następnie w katalogu projektu zainstaluj wskazaną wersję Rusta i uruchom podgląd.
+- [mise](https://mise.jdx.dev/), which installs the Rust version pinned in [`mise.toml`](mise.toml)
+- C compiler, needed to build the WebP library
+
+## Getting started
 
 ```sh
 mise install
 mise run serve
 ```
 
-Otwórz [polską](http://127.0.0.1:4173/) lub [angielską](http://127.0.0.1:4173/en/) stronę. Po zapisaniu zmian odśwież kartę. Podgląd sam przebuduje pliki. Port można zmienić przez `PORT=8080 mise run serve`. Zatrzymaj serwer skrótem Ctrl+C.
+Open the [Polish](http://127.0.0.1:4173/) or [English](http://127.0.0.1:4173/en/) page. After saving changes, refresh the tab and the preview rebuilds the files. Use `PORT=8080 mise run serve` to change the port, and Ctrl+C to stop the server.
 
-| Polecenie | Wynik |
+## Commands
+
+| Command | Description |
 | --- | --- |
-| `mise run serve` | Lokalny podgląd z przebudową po odświeżeniu strony. |
-| `mise run build` | Wersja produkcyjna w `dist/`. |
-| `mise run test` | Kontrola formatowania, Clippy i testy integracyjne. Wymaga komponentów `rustfmt` i `clippy`. |
+| `mise run serve` | Preview locally, with a rebuild on page refresh. |
+| `mise run build` | Build the production version in `dist/`. |
+| `mise run test` | Check formatting, run Clippy and the integration tests. Requires the `rustfmt` and `clippy` components. |
 
-## Nowy wpis
+## Adding a post
 
-1. Utwórz katalog, np. `content/po-probie/`.
-2. Dodaj plik `index.pl.md`, `index.en.md` albo oba. Dwa pliki w jednym katalogu to tłumaczenia tego samego artykułu. Mogą mieć inne adresy, tytuły i daty.
-3. Umieść zdjęcia obok tekstu i odwołuj się do nich przez względne ścieżki.
-4. Odśwież podgląd. Wpisy układają się na liście od najnowszego, wszystkie w tym samym układzie.
+1. Create a directory, e.g. `content/after-rehearsal/`.
+2. Add `index.pl.md`, `index.en.md` or both. Two files in one directory are translations of the same article. They can have different URLs, titles and dates.
+3. Put images next to the text and reference them with relative paths.
+4. Refresh the preview. Posts are listed from the newest, all in the same layout.
 
-Minimalny plik `index.pl.md` ma nagłówek TOML i treść. Tytuł strony trafia do `h1`, dlatego pierwszą sekcję warto rozpocząć od `##`.
+A minimal `index.en.md` consists of a TOML header and the content. The title is rendered as `h1`, so start the first section with `##`.
 
 ```markdown
 +++
-title = "Po próbie"
-description = "Kilka zdań o nagrywaniu pierwszej próby w małej sali."
+title = "After rehearsal"
+description = "A few sentences about recording the first rehearsal in a small room."
 date = "2026-12-30"
 +++
 
-Zostawiłem mikrofon na parapecie.
+I left the microphone on the windowsill.
 
-## Pierwszy odsłuch
+## First listen
 
-W nagraniu najlepiej słychać deszcz.
+The rain is the clearest thing on the recording.
 ```
 
-| Opcjonalne pole w nagłówku | Znaczenie |
+| Optional header field | Description |
 | --- | --- |
-| `slug = "po-probie"` | Fragment adresu. Domyślnie nazwa katalogu. Dozwolone są małe litery a–z, cyfry i łączniki. Nazwy `en`, `fonts`, `licenses` i `media` są zarezerwowane. |
-| `updated = "2026-12-31"` | Data modyfikacji, równa dacie publikacji lub późniejsza. |
-| `cover = "sala.jpg"` | Okładka, tylko JPG. Pole jest opcjonalne, ale wpis bez okładki wygląda na liście inaczej niż pozostałe. Dołącz tekst alternatywny. |
-| `cover_alt = "Mikrofon na parapecie sali prób"` | Opis okładki w języku tego wpisu. |
-| `draft = true` | Pomija tę wersję językową podczas budowania, również w podglądzie, RSS i mapie strony. Sama data w przyszłości nie ukrywa wpisu. |
-| `allow_html = true` | Zezwala na surowy HTML, także skrypty. Używaj wyłącznie w zaufanej treści. |
+| `slug = "after-rehearsal"` | URL segment. Defaults to the directory name. Lowercase letters a–z, digits and hyphens are allowed. The names `en`, `fonts`, `licenses` and `media` are reserved. |
+| `updated = "2026-12-31"` | Modification date, equal to or later than the publication date. |
+| `cover = "room.jpg"` | Cover image, JPG only. A post without a cover looks different from the others on the list. Add alternative text as well. |
+| `cover_alt = "Microphone on the windowsill of a rehearsal room"` | Cover description in the language of the post. |
+| `draft = true` | Skips this language version during the build, including the preview, RSS and sitemap. A future date alone does not hide a post. |
+| `allow_html = true` | Allows raw HTML, including scripts. Use it only for trusted content. |
 
-Polska strona jest pod `/`, angielska pod `/en/`. Język strony decyduje o interfejsie, dacie i czasie czytania. Obie listy pokazują wszystkie artykuły. Jeśli brakuje tłumaczenia, w obu wersjach widać istniejącą treść, oznaczoną w HTML jej własnym `lang`. Taka kopia wskazuje oryginał jako adres kanoniczny i nie trafia do mapy strony.
+The Polish site is at `/` and the English one at `/en/`. The site language determines the interface, date format and reading time. Both lists show all articles. If a translation is missing, both versions show the existing content, marked in HTML with its own `lang`. Such a copy points to the original as its canonical URL and is not included in the sitemap.
 
-## Markdown i zdjęcia
+## Markdown and images
 
-Parser obsługuje CommonMark i rozszerzenia GitHub Flavored Markdown, m.in. tabele, listy zadań, linki, przekreślenia i alerty. Są też przypisy, listy definicji, emoji, wyróżnienia, indeksy górne i dolne oraz wzory `$x^2$` i `$$…$$`. Kod w blokach z nazwą języka, np. `rust` lub `js`, jest kolorowany podczas budowania. Wzory trafiają do HTML jako MathML.
+The parser supports CommonMark and GitHub Flavored Markdown extensions, including tables, task lists, links, strikethrough and alerts. Footnotes, description lists, emoji, highlights, superscript, subscript and `$x^2$` and `$$…$$` formulas are also available. Code blocks with a language name, e.g. `rust` or `js`, are highlighted during the build. Formulas are rendered as MathML.
 
-Dwa lub więcej kolejnych obrazów w osobnych wierszach tworzy galerię. Dopuszczalne są puste linie między zdjęciami. Tekst rozdziela galerie. Obraz w zdaniu albo wewnątrz linku zachowuje swoją funkcję.
+Two or more consecutive images on separate lines form a gallery. Blank lines between images are allowed, while text separates galleries. An image inside a sentence or a link keeps its usual role.
 
 ```markdown
-![Klawisze syntezatora w słońcu](keys.png "Źródło dźwięku")
-![Efekt na drewnianym biurku](delay.png "Źródło powtórzeń")
+![Synthesizer keys in sunlight](keys.png "Sound source")
+![Effect pedal on a wooden desk](delay.png "Source of the repeats")
 ```
 
-Tekst w nawiasach kwadratowych to opis alternatywny. Opcjonalny tekst w cudzysłowie jest podpisem. Kliknięcie otwiera pełny kadr, strzałki i gest przesunięcia zmieniają obraz, a Esc zamyka podgląd. Bez skryptów zdjęcia otwierają się przez zwykłe odnośniki.
+The text in square brackets is the alternative text, and the optional text in quotes is the caption. Clicking an image opens the full frame, arrow keys and swipes change the image, and Esc closes the view. Without scripts, images open through regular links.
 
-Generator tworzy responsywne warianty WebP dla lokalnych JPEG, PNG i statycznych WebP. Ustawia też wymiary, koryguje obrót EXIF i przygotowuje podgląd okładki JPEG 1200 × 630. AVIF, GIF, APNG i animowane WebP zachowują oryginalny format. Lokalne obrazy SVG są odrzucane, bo ten format jest zarezerwowany dla logo. Adresy zaczynające się od `/`, `https://` lub `http://` są używane bez przetwarzania. Wspólne pliki można umieścić w `static/` i linkować od korzenia witryny.
+The generator creates responsive WebP variants of local JPEG, PNG and static WebP files. It also sets dimensions, corrects EXIF rotation and prepares a 1200 × 630 JPEG cover preview. AVIF, GIF, APNG and animated WebP files keep their original format. Local SVG images are rejected, because this format is reserved for the logo. Addresses starting with `/`, `https://` or `http://` are used without processing. Shared files can be placed in `static/` and linked from the site root.
 
-Zwykły link do załącznika, np. `[Pobierz kod](przyklady/delay.js)` lub `[Notatki](proba.pdf#page=2)`, dołącza plik z katalogu artykułu. Oba tłumaczenia mogą wskazać ten sam plik. Obsługiwane są popularne formaty obrazów, dźwięku i wideo, pliki PDF, ZIP oraz wybrane formaty kodu i danych. Pełna lista znajduje się w stałej [`ATTACHMENTS`](src/media.rs). Pliki, których nie wskazuje żaden opublikowany wpis, pozostają w katalogu źródłowym.
+A regular link to an attachment, e.g. `[Download the code](examples/delay.js)` or `[Notes](rehearsal.pdf#page=2)`, includes a file from the article directory. Both translations can point to the same file. Popular image, audio and video formats, PDF and ZIP files, and selected code and data formats are supported. See the `ATTACHMENTS` constant in [`src/media.rs`](src/media.rs) for the full list. Files not referenced by any published post stay in the source directory.
 
-## Publikacja
+## Deployment
 
-W [blog.toml](blog.toml) ustaw nazwę autora, tytuły i opisy oraz docelową domenę. Domyślna wartość `https://blog.cyntler.com` jest założeniem. Można ją nadpisać na czas budowania. Adres powinien wskazywać na główny katalog domeny, bez podścieżki.
+Every push to `main` runs the [deploy workflow](.github/workflows/deploy.yml), which tests and builds the site and publishes `dist/` to GitHub Pages.
+
+The author, titles, descriptions and domain are set in [`blog.toml`](blog.toml). The domain can be overridden for a single build. It must point to the domain root, without a subpath.
 
 ```sh
 SITE_URL=https://blog.cyntler.com mise run build
 ```
 
-Opublikuj zawartość `dist/` wraz z katalogiem licencji. Generator odtwarza ten katalog przy każdym udanym budowaniu. Na hostingu ustaw strony błędu `/404.html` i `/en/404.html` z kodem HTTP 404. Pliki w `/media/` mają nazwy zależne od zawartości, więc można je długo przechowywać w pamięci podręcznej. Dla HTML, CSS i skryptów warto włączyć sprawdzanie aktualności oraz kompresję po stronie serwera.
+The domain is used in canonical URLs, `hreflang`, Open Graph, JSON-LD data, `robots.txt`, `sitemap.xml` and the `/rss.xml` and `/en/rss.xml` feeds. Changing it requires rebuilding the site.
 
-Domena jest używana w adresach kanonicznych, `hreflang`, Open Graph, danych JSON-LD, `robots.txt`, `sitemap.xml` i kanałach `/rss.xml` oraz `/en/rss.xml`. Zmiana domeny wymaga ponownego zbudowania strony.
+When using a different host:
 
-## Struktura
+- Publish the contents of `dist/` including the licenses directory. The generator recreates `dist/` on every successful build.
+- Set `/404.html` and `/en/404.html` as error pages with the HTTP 404 status.
+- Cache files in `/media/` for a long time, as their names depend on their content. For HTML, CSS and scripts, enable revalidation and compression.
 
-- [src/content.rs](src/content.rs) czyta wpisy i sprawdza metadane.
-- [src/markdown.rs](src/markdown.rs) składa tekst, kod i wzory, a [moduł galerii](src/markdown/gallery.rs) grupuje zdjęcia.
-- [src/media.rs](src/media.rs) przetwarza zdjęcia i ponownie wykorzystuje aktualne warianty.
-- [src/site.rs](src/site.rs) łączy tłumaczenia i generuje strony, metadane oraz XML.
-- [src/bin/serve.rs](src/bin/serve.rs) to lokalny serwer podglądu. Nie jest częścią publikowanej strony.
-- [templates/](templates/) zawiera widoki MiniJinja i [etykiety interfejsu](templates/labels.toml).
-- [static/](static/) zawiera arkusze stylów, skrypty motywu, favikony i galerii, warianty logo, fonty i licencje.
-- [tests/](tests/) sprawdza działanie całego generatora na tymczasowych wpisach.
+## Project structure
 
-Dodatkowe informacje zawiera [porównanie darmowych szablonów](docs/szablony.md).
+| Path | Contents |
+| --- | --- |
+| [`content/`](content/) | Articles and their media |
+| [`src/content.rs`](src/content.rs) | Reading posts and validating metadata |
+| [`src/markdown.rs`](src/markdown.rs) | Rendering text, code and formulas |
+| [`src/markdown/gallery.rs`](src/markdown/gallery.rs) | Grouping images into galleries |
+| [`src/media.rs`](src/media.rs) | Processing images and reusing up-to-date variants |
+| [`src/site.rs`](src/site.rs) | Linking translations and generating pages, metadata and XML |
+| [`src/bin/serve.rs`](src/bin/serve.rs) | Local preview server, not part of the published site |
+| [`templates/`](templates/) | MiniJinja views and [interface labels](templates/labels.toml) |
+| [`static/`](static/) | Stylesheets, scripts for the theme, favicons and gallery, logo variants, fonts and licenses |
+| [`tests/`](tests/) | Tests of the whole generator on temporary posts |
+
+`dist/` and `target/` are generated and not tracked by Git.
+
+## Documentation
+
+- [Comparison of free templates](docs/szablony.md) (in Polish)
+- [Instructions for AI agents](AGENTS.md)
+
+## License
+
+The source code is available under the MIT License. The content in `content/` and personal branding assets, such as logos and favicons, are All Rights Reserved. Third-party materials retain their respective licenses. See [LICENSE](LICENSE).
