@@ -6,11 +6,34 @@
   const caption = viewer.querySelector("figcaption");
   const next = viewer.querySelector(".next");
   const prev = viewer.querySelector(".prev");
+  const close = viewer.querySelector(".close");
+  const root = document.documentElement;
   caption.before(image);
 
   let group = [];
   let index = 0;
   let start;
+  let keyboard = false;
+
+  addEventListener("pointerdown", () => {
+    root.dataset.input = "pointer";
+    keyboard = false;
+  }, true);
+  addEventListener("keydown", event => {
+    if (event.key === "Tab" || event.key.startsWith("Arrow")) {
+      root.dataset.input = "keyboard";
+      keyboard = true;
+    }
+  }, true);
+
+  function focus(element, visible) {
+    if (document.activeElement === element) element.blur();
+    element.focus({ preventScroll: true, focusVisible: visible });
+  }
+
+  function focusClose() {
+    focus(close, keyboard);
+  }
 
   function show(position) {
     index = (position + group.length) % group.length;
@@ -30,22 +53,35 @@
       link.addEventListener("click", event => {
         if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
         event.preventDefault();
+        keyboard = event.detail === 0;
+        if (!keyboard) root.dataset.input = "pointer";
         group = links;
         show(i);
         viewer.showModal();
+        focusClose();
       });
     });
   }
 
   next.addEventListener("click", () => show(index + 1));
   prev.addEventListener("click", () => show(index - 1));
-  viewer.querySelector(".close").addEventListener("click", () => viewer.close());
+  close.addEventListener("click", () => viewer.close());
   viewer.addEventListener("click", event => {
     if (event.target === viewer) viewer.close();
   });
   viewer.addEventListener("keydown", event => {
     if (event.key === "ArrowRight") show(index + 1);
     if (event.key === "ArrowLeft") show(index - 1);
+  });
+  viewer.addEventListener("close", () => {
+    const link = group[index];
+    if (!link) return;
+    const restore = () => {
+      if (keyboard) focus(link, true);
+      else focus(link, false);
+    };
+    restore();
+    requestAnimationFrame(restore);
   });
 
   viewer.addEventListener("touchstart", event => {

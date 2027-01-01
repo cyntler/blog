@@ -164,6 +164,11 @@
 .photos { margin-block: 2em; }
 .photos .enlarge { display: block; cursor: zoom-in; }
 .photos img { margin-inline: auto; border-radius: .22rem; }
+
+html[data-input="pointer"] .photos .enlarge:focus-visible,
+html[data-input="pointer"] .viewer :focus-visible {
+  outline: none;
+}
 figcaption { font-size: .78em; color: var(--muted); line-height: 1.45; margin-top: .6em; text-align: center; }
 
 .prose .gallery {
@@ -197,6 +202,8 @@ html:has(.viewer[open]) { overflow: hidden; }
   background: transparent;
   color: white;
 }
+
+.viewer:focus { outline: none; }
 
 .viewer::backdrop { background: rgb(10 10 11 / 98%); }
 .viewer[open] { display: grid; place-items: center; }
