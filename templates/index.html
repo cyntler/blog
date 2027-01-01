@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block main %}
+  <h1 class="sr-only">{{ text.title }}</h1>
+  {% for p in posts %}
+  <article class="entry">
+    <a class="story" href="{{ p.path }}">
+      {% if p.cover %}
+      {{ cover(p, false, loop.first) }}
+      {% endif %}
+      <div class="summary">
+        {{ metadata(p) }}
+        <h2{{ foreign(p) }}>{{ p.title|typeset(p.lang) }}</h2>
+        <p{{ foreign(p) }}>{{ p.description|typeset(p.lang) }}</p>
+        <span class="read">
+          {{ t.read }}
+          <svg width="24" height="20" viewBox="0 0 24 20" aria-hidden="true">
+            <path d="M2 10h19m-6-6 6 6-6 6"/>
+          </svg>
+        </span>
+      </div>
+    </a>
+  </article>
+  {% else %}
+  <p>{{ t.no_posts }}</p>
+  {% endfor %}
+{% endblock %}

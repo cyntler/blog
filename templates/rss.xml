@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>{{ text.title }}</title>
+    <link>{{ site.base_url }}{{ home }}</link>
+    <atom:link href="{{ site.base_url }}{{ home }}rss.xml" rel="self" type="application/rss+xml"/>
+    <description>{{ text.description }}</description>
+    <language>{{ lang }}</language>
+    {% for p in posts[:25] %}
+    <item>
+      <title>{{ p.title }}</title>
+      <link>{{ site.base_url }}{{ p.path }}</link>
+      <guid>{{ site.base_url }}{{ p.path }}</guid>
+      <description>{{ p.description }}</description>
+      <dc:language>{{ p.lang }}</dc:language>
+      <pubDate>{{ p.rss_date }}</pubDate>
+    </item>
+    {% endfor %}
+  </channel>
+</rss>

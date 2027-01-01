@@ -1,0 +1,5 @@
+<img src="{{ photo.src }}" alt="{{ photo.alt }}"
+  {% if photo.width %} width="{{ photo.width }}" height="{{ photo.height }}"{% endif %}
+  {% if photo.srcset %} srcset="{{ photo.srcset }}" sizes="{{ sizes|default('(max-width: 818px) 88vw, 720px') }}"{% endif %}
+  {% if photo.title %} title="{{ photo.title }}"{% endif %}
+  {% if priority %} fetchpriority="high"{% else %} loading="lazy" decoding="async"{% endif %}>

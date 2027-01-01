@@ -1,0 +1,19 @@
+<div class="photos{% if photos|length > 1 %} gallery{% endif %}">
+  {% for photo in photos %}
+  <figure>
+    <a class="enlarge" href="{{ photo.src }}"{% if not photo.alt %} aria-label="{{ photo.title or labels[lang].expand }} {{ loop.index }}"{% endif %}>
+      {% if loop.length > 1 %}
+        {% if loop.last and loop.length is odd %}
+          {% set sizes = "(max-width: 1055px) 88vw, 928px" %}
+        {% else %}
+          {% set sizes = "(max-width: 640px) 88vw, (max-width: 1055px) 44vw, 454px" %}
+        {% endif %}
+      {% endif %}
+      {% with priority = false %}
+        {% include "image.html" %}
+      {% endwith %}
+    </a>
+    {% if photo.title %}<figcaption>{{ photo.title }}</figcaption>{% endif %}
+  </figure>
+  {% endfor %}
+</div>

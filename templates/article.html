@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block main %}
+  <article class="post">
+    <header class="post-header">
+      {{ metadata(post) }}
+      <h1{{ foreign(post) }}>{{ post.title|typeset(post.lang) }}</h1>
+      <p{{ foreign(post) }}>{{ post.description|typeset(post.lang) }}</p>
+    </header>
+    {% if post.cover %}
+    {{ cover(post, true, true) }}
+    {% endif %}
+    <div class="prose"{{ foreign(post) }}>{{ post.html|safe }}</div>
+    <a class="read back" href="{{ home }}">
+      <svg width="24" height="20" viewBox="0 0 24 20" aria-hidden="true">
+        <path d="M22 10H3m6 6-6-6 6-6"/>
+      </svg>
+      {{ t.back }}
+    </a>
+  </article>
+  {% if post.has_photos %}
+  <dialog class="viewer" aria-label="{{ t.gallery }}">
+    <button class="close" type="button" aria-label="{{ t.close }}" autofocus>
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14m0-14L5 19"/></svg>
+    </button>
+    <button class="prev" type="button" aria-label="{{ t.previous }}">
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 4-8 8 8 8"/></svg>
+    </button>
+    <figure>
+      <figcaption aria-live="polite"></figcaption>
+    </figure>
+    <button class="next" type="button" aria-label="{{ t.next }}">
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8"/></svg>
+    </button>
+  </dialog>
+  <script src="/gallery.js" defer></script>
+  {% endif %}
+{% endblock %}

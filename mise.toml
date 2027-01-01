@@ -1,0 +1,18 @@
+[tools]
+rust = { version = "1.101.0", components = "rustfmt,clippy" }
+
+[tasks.serve]
+description = "Local preview"
+run = "cargo run --quiet --locked --bin serve"
+
+[tasks.build]
+description = "Production generate"
+run = "cargo run --locked --release"
+
+[tasks.test]
+description = "Check format, clippy and tests"
+run = [
+    "cargo fmt --check",
+    "cargo clippy --locked --all-targets -- -D warnings",
+    "cargo test --locked",
+]

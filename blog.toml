@@ -1,0 +1,11 @@
+base_url = "https://blog.cyntler.com"
+author = "Damian Cyntler"
+author_url = "https://cyntler.com"
+
+[pl]
+title = "Damian Cyntler's Blog"
+description = "Programowanie, produkcja muzyczna i codzienność po pracy. Damian Cyntler o tym, czego można się nauczyć przy biurku i w domowym studiu."
+
+[en]
+title = "Damian Cyntler's Blog"
+description = "Programming, music production and life after work. Notes by Damian Cyntler on what you can learn at a desk and in a home studio."

@@ -1,0 +1,131 @@
+{% set t = labels[lang] %}
+{# Marks text that is not in the interface language. #}
+{% macro foreign(p) %}{% if p.lang != lang %} lang="{{ p.lang }}"{% endif %}{% endmacro %}
+{% macro metadata(p) %}
+  <div class="post-meta">
+    <time datetime="{{ p.date }}">{{ p.date_label }}</time>
+    <span>{{ p.minutes }} {{ t.minutes }}</span>
+  </div>
+{% endmacro %}
+
+{% macro cover(p, wide, priority) %}
+  <div class="cover"{{ foreign(p) }}>
+    {% set sizes = "(max-width: 1055px) 88vw, 928px" if wide else "(max-width: 640px) 88vw, (max-width: 1055px) 27vw, 278px" %}
+    {% with photo = p.cover %}
+      {% include "image.html" %}
+    {% endwith %}
+  </div>
+{% endmacro %}
+<!DOCTYPE html>
+<html lang="{{ lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#18191b" media="(prefers-color-scheme: dark)">
+  <script src="/theme.js"></script>
+  <title>{% if missing %}404 · {{ t.not_found }}{% elif post %}{{ post.title }} · {{ site.author }}{% else %}{{ text.title }}{% endif %}</title>
+  <meta name="author" content="{{ site.author }}">
+  {% if missing %}
+  <meta name="robots" content="noindex">
+  {% else %}
+  {% set title = post.title if post else text.title %}
+  {% set description = post.description if post else text.description %}
+  <meta name="description" content="{{ description }}">
+  <meta name="robots" content="max-image-preview:large">
+  <link rel="canonical" href="{{ site.base_url }}{{ canonical }}">
+  {% if not post or post.translated %}
+  {% set other = post.other if post else other_home %}
+  <link rel="alternate" hreflang="{{ lang }}" href="{{ site.base_url }}{{ canonical }}">
+  <link rel="alternate" hreflang="{{ 'en' if lang == 'pl' else 'pl' }}" href="{{ site.base_url }}{{ other }}">
+  <link rel="alternate" hreflang="x-default" href="{{ site.base_url }}{{ canonical if lang == 'pl' else other }}">
+  {% endif %}
+  <meta property="og:type" content="{{ 'article' if post else 'website' }}">
+  <meta property="og:site_name" content="{{ text.title }}">
+  <meta property="og:title" content="{{ title }}">
+  <meta property="og:description" content="{{ description }}">
+  <meta property="og:locale" content="{{ 'pl_PL' if (post.lang if post else lang) == 'pl' else 'en_GB' }}">
+  {% if not post or post.translated %}
+  <meta property="og:locale:alternate" content="{{ 'en_GB' if lang == 'pl' else 'pl_PL' }}">
+  {% endif %}
+  <meta property="og:url" content="{{ site.base_url }}{{ canonical }}">
+  <meta property="og:image" content="{{ image }}">
+  <meta property="og:image:alt" content="{{ image_alt }}">
+  {% if post %}
+  <meta property="article:published_time" content="{{ post.date }}">
+  <meta property="article:modified_time" content="{{ post.modified }}">
+  {% endif %}
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image:alt" content="{{ image_alt }}">
+  <script type="application/ld+json">{{ schema|tojson }}</script>
+  {% endif %}
+  <link rel="alternate" type="application/rss+xml" href="{{ home }}rss.xml" title="{{ text.title }}">
+  <link rel="icon" href="/favicon.ico" type="image/x-icon" sizes="16x16 32x32 48x48">
+  <link rel="icon" href="/favicon-16x16.png" type="image/png" sizes="16x16">
+  <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="/favicon-48x48.png" type="image/png" sizes="48x48">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+  <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#000000">
+  <link rel="manifest" href="/site.webmanifest">
+  <script src="/favicon.js" defer></script>
+  <link rel="preload" href="/fonts/lato-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/lato-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/site.css">
+  {% if post %}
+  <link rel="stylesheet" href="/article.css">
+  {% endif %}
+</head>
+<body>
+  <a class="skip" href="#content">{{ t.skip }}</a>
+  <header class="masthead">
+    <a class="logo" href="{{ home }}" aria-label="{{ site.author }} · {{ t.home }}">
+      <img class="light-logo" src="/logo.svg" width="40" height="40" alt="">
+      <img class="dark-logo" src="/logo-white.svg" width="40" height="40" alt="">
+    </a>
+    <div class="preferences">
+      <fieldset class="themes">
+        <legend class="sr-only">{{ t.theme }}</legend>
+        {% for mode in ["light", "dark", "system"] %}
+        <label title="{{ t[mode] }}">
+          <input type="radio" name="theme" value="{{ mode }}" aria-label="{{ t[mode] }}">
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+            {% if mode == "light" %}
+            <circle cx="12" cy="12" r="4.25"/><path d="M12 1.5v2M12 20.5v2M1.5 12h2M20.5 12h2M4.6 4.6 6 6m12 12 1.4 1.4M4.6 19.4 6 18M18 6l1.4-1.4"/>
+            {% elif mode == "dark" %}
+            <path d="M20.9 13.3A9 9 0 0 1 10.7 3.1a9 9 0 1 0 10.2 10.2Z"/>
+            {% else %}
+            <rect x="2" y="3.5" width="20" height="14" rx="2"/><path d="M8 21h8m-4-3.5V21"/>
+            {% endif %}
+          </svg>
+        </label>
+        {% endfor %}
+      </fieldset>
+      <nav class="languages" aria-label="{{ t.language }}">
+        {% for code in ["en", "pl"] %}
+        {% if code == lang %}
+        <span aria-current="true" lang="{{ code }}">{{ code|upper }}</span>
+        {% else %}
+        <a lang="{{ code }}" hreflang="{{ code }}" href="{{ post.other if post else other_home }}" title="{{ 'Polski' if code == 'pl' else 'English' }}">{{ code|upper }}<span class="sr-only"> – {{ 'Polski' if code == 'pl' else 'English' }}</span></a>
+        {% endif %}
+        {% if loop.first %}
+        <span aria-hidden="true">/</span>
+        {% endif %}
+        {% endfor %}
+      </nav>
+    </div>
+  </header>
+  <main id="content" tabindex="-1">
+    {% block main %}{% endblock %}
+  </main>
+  <footer class="site-footer">
+    <span>© {% if year %}{{ year }} {% endif %}<a href="{{ site.author_url }}">{{ site.author }}</a></span>
+    <a href="{{ home }}rss.xml" class="rss" aria-label="{{ t.rss }}">
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+        <path d="M4 4a16 16 0 0 1 16 16M4 11a9 9 0 0 1 9 9"/><circle cx="5" cy="19" r="1.5" fill="currentColor" stroke="none"/>
+      </svg>RSS
+    </a>
+  </footer>
+</body>
+</html>
