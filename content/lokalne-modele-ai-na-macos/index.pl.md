@@ -104,7 +104,3 @@ Po wpisaniu `/models` na liście powinny pojawić się modele wystawione przez L
 ## Czy warto?
 
 Do trudnych, wieloetapowych zadań modele w chmurze (Claude Code, Codex, Grok Build czy Antigravity) nadal dają zwykle lepsze wyniki i wymagają mniej ręcznego pilnowania. Lokalny model ma jednak konkretne miejsce w codziennej pracy: przydaje się, gdy pliki nie powinny opuszczać komputera, nie ma dostępu do internetu albo w płatnej usłudze skończył się limit.
-
----
-
-*Pierwotna wersja tego tekstu ukazała się w [wątku na X](https://x.com/cyntler/status/2137555873106907310). Jeśli używasz lokalnych modeli na co dzień, daj tam znać, jakich i na jakim sprzęcie.*
