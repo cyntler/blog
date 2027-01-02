@@ -161,7 +161,7 @@
 .prose p img { display: inline-block; vertical-align: middle; }
 .prose img, .prose video { max-width: 100%; height: auto; }
 .prose audio, .prose iframe { max-width: 100%; }
-.photos { margin-block: 2em; }
+.prose .photos { max-width: 100%; margin-block: 2em; }
 .photos .enlarge { display: block; cursor: zoom-in; }
 .photos img { margin-inline: auto; border-radius: .22rem; }
 
@@ -173,7 +173,6 @@ figcaption { font-size: .78em; color: var(--muted); line-height: 1.45; margin-to
 
 .prose .gallery {
   display: grid;
-  max-width: 100%;
   gap: clamp(.65rem, 1.5vw, 1.25rem);
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }

@@ -560,7 +560,7 @@ fn responsive_sizes_distinguish_list_covers_and_an_odd_gallery_tail() {
     let page = blog.html("a/");
     assert!(attr(&page, ".gallery img", "sizes").ends_with("454px"));
     assert!(attr(&page, ".gallery figure:last-child img", "sizes").ends_with("928px"));
-    assert!(attr(&page, ".photos:not(.gallery) img", "sizes").ends_with("720px"));
+    assert!(attr(&page, ".photos:not(.gallery) img", "sizes").ends_with("928px"));
 }
 
 #[test]
