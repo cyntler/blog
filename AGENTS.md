@@ -19,5 +19,6 @@
 ## Content and publishing
 
 - New posts go to `content/<slug>/index.pl.md` (and optionally `index.en.md`). Mark unfinished articles with `draft = true`.
+- Do not use em dashes (`—`) in Polish posts, including front matter, image captions and lists. Prefer a comma, colon, period or conjunction; where a dash is really needed, use a spaced en dash (` – `). Do not swap every em dash for an en dash mechanically. Number ranges use an en dash without spaces (`8–16`).
 - A push to `main` runs `.github/workflows/deploy.yml`, which builds the site and publishes `./dist` to GitHub Pages (`https://blog.cyntler.com`).
 - Texts and media in `content/` are protected by copyright (`All Rights Reserved` in `LICENSE`).
